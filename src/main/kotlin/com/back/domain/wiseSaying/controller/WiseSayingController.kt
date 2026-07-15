@@ -1,7 +1,11 @@
-package com.ll.wiseSaying
+package com.back.domain.wiseSaying.controller
 
-class WiseSayingController {
-    private val wiseSayingService = WiseSayingService()
+import com.back.domain.wiseSaying.entity.WiseSaying
+import com.back.domain.wiseSaying.service.WiseSayingService
+import com.back.global.pagination.Page
+
+object WiseSayingController {
+    private val wiseSayingService = WiseSayingService
 
     fun createWiseSaying(content: String, author: String): String {
         val wiseSaying = wiseSayingService.createWiseSaying(content, author)
@@ -17,8 +21,11 @@ class WiseSayingController {
         }
     }
 
-    fun getWiseSayings(keywordType: String, keyword: String): List<WiseSaying> {
-        return wiseSayingService.getWiseSayings(keywordType, keyword)
+    fun getWiseSayings(pageNumber: Int, keywordType: String?, keyword: String?): Page<WiseSaying> {
+        if (keywordType != null && keyword != null)
+            return wiseSayingService.searchWiseSayings(pageNumber, keywordType, keyword)
+
+        return wiseSayingService.getWiseSayings(pageNumber)
     }
 
     fun deleteWiseSaying(id: Long): String {

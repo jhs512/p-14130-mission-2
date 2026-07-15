@@ -1,14 +1,19 @@
-package com.ll.wiseSaying
+package com.back.global
 
+import com.back.domain.wiseSaying.controller.WiseSayingController
+import com.back.domain.wiseSaying.entity.WiseSaying
+import com.back.global.initData.BaseInitData
 import java.util.Scanner
 
 object App {
     fun run() {
         val scanner = Scanner(System.`in`)
 
-        val wiseSayingController = WiseSayingController()
+        val wiseSayingController = WiseSayingController
 
         println("== 명언 앱 ==")
+
+        BaseInitData
 
         while (true) {
             print("명령) ")
@@ -37,19 +42,25 @@ object App {
                 }
 
                 "목록" -> {
-                    val keywordType = parameters["keywordType"] ?: continue
-                    val keyword = parameters["keyword"] ?: continue
+                    val pageNumber = parameters["page"]?.toInt() ?: 1;
+                    val keywordType = parameters["keywordType"]
+                    val keyword = parameters["keyword"]
 
-                    println("----------------------")
-                    println("검색타입 : $keywordType")
-                    println("검색어 : $keyword")
-                    println("----------------------")
+                    if (keywordType != null && keyword != null) {
+                        println("----------------------")
+                        println("검색타입 : $keywordType")
+                        println("검색어 : $keyword")
+                        println("----------------------")
+                    }
+
                     println("번호 / 작가 / 명언")
                     println("----------------------")
-
-                    wiseSayingController.getWiseSayings(keywordType, keyword).forEach {
+                    val page = wiseSayingController.getWiseSayings(pageNumber, keywordType, keyword)
+                    page.data.forEach {
                         println("${it.id} / ${it.author} / ${it.content}")
                     }
+                    println("----------------------")
+                    println("페이지 : [${page.page + 1}] / ${page.count}")
                 }
 
                 "삭제" -> {
