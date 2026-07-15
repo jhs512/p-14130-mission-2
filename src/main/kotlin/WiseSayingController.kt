@@ -17,6 +17,7 @@ class WiseSayingController(
     fun getAllWiseSayings(cmd: String) {
         var keyWordType: String? = null
         var keyWord: String? = null
+        var page = 1
 
         if ("keywordType" in cmd) {
             val splitCmd = cmd.split("&")
@@ -28,13 +29,18 @@ class WiseSayingController(
             println("--------------------------")
         }
 
+        if ("page" in cmd) {
+            page = cmd.split("=")[1].toInt()
+        }
+
         println("번호 / 작가 / 명언")
         println("--------------------------")
-        val wiseSayings = wiseSaingService.getAll(keyWordType, keyWord)
+        val (wiseSayings, totalPage) = wiseSaingService.getAll(keyWordType, keyWord, page)
         if (wiseSayings.size > 0) {
             for (wiseSaying in wiseSayings) {
                 println("${wiseSaying.id} / ${wiseSaying.content} / ${wiseSaying.writer}")
             }
+            println("페이지 : [${page}] / ${totalPage}")
         } else {
             println("검색 결과가 없습니다.")
         }

@@ -10,8 +10,15 @@ class WiseSaingService(
         return createNum
     }
 
-    fun getAll(keyWorkdType: String?, keyWorkd: String?): List<WiseSaying> {
-        return wiseSayingRepository.getList(keyWorkdType, keyWorkd)
+    fun getAll(keyWordType: String?, keyWord: String?, page: Int): Pair<List<WiseSaying>, Int> {
+        val pageSize = 5
+        val wiseSayings = wiseSayingRepository.getList(keyWordType, keyWord)
+        val paged = wiseSayings.reversed()
+            .drop((page - 1) * pageSize)   // 앞에서 5개 건너뛰고
+            .take(pageSize)
+
+        val totalPages = (wiseSayings.size + pageSize - 1) / pageSize
+        return Pair(paged, totalPages)
     }
 
     fun findById(checkId: Int): WiseSaying? {

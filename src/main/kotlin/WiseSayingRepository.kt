@@ -10,10 +10,10 @@ class WiseSayingRepository {
 		return createNumber
 	}
 
-	fun getList(keyWorkdType: String?, keyWorkd: String?): List<WiseSaying> {
-		if (keyWorkd == null) return wiseSayings
+	fun getList(keyWordType: String?, keyWord: String?): List<WiseSaying> {
+		if (keyWord == null) return wiseSayings
 
-		val filterWiseSayings = wiseSayings.filter { if (keyWorkdType == "content") keyWorkd in it.content else keyWorkd in it.writer }
+		val filterWiseSayings = wiseSayings.filter { if (keyWordType == "content") keyWord in it.content else keyWord in it.writer }
 
 		return filterWiseSayings
 	}
