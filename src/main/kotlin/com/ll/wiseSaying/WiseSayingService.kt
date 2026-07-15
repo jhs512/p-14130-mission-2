@@ -11,8 +11,12 @@ class WiseSayingService {
         return wiseSayingRepository.findById(id) ?: throw NoSuchElementException()
     }
 
-    fun getWiseSayings(): List<WiseSaying> {
-        return wiseSayingRepository.findByOrderByIdDesc()
+    fun getWiseSayings(keywordType: String, keyword: String): List<WiseSaying> {
+        return when (keywordType) {
+            "content" -> wiseSayingRepository.findByContentContainsOrderByIdDesc(keyword)
+            "author" -> wiseSayingRepository.findByAuthorContainsOrderByIdDesc(keyword)
+            else -> wiseSayingRepository.findByOrderByIdDesc()
+        }
     }
 
     fun deleteWiseSaying(id: Long) {

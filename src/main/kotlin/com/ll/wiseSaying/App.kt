@@ -12,8 +12,15 @@ object App {
 
         while (true) {
             print("명령) ")
-            val inputs = scanner.nextLine().split("?id=")
+            val inputs = scanner.nextLine().split("?")
             val command = inputs[0]
+            val parameters = mutableMapOf<String, String>()
+            if (inputs.size > 1) {
+                inputs[1].split("&").forEach {
+                    val keyAndValue = it.split("=")
+                    parameters[keyAndValue[0]] = keyAndValue[1]
+                }
+            }
 
             when (command) {
                 "종료" -> {
@@ -30,22 +37,29 @@ object App {
                 }
 
                 "목록" -> {
+                    val keywordType = parameters["keywordType"] ?: continue
+                    val keyword = parameters["keyword"] ?: continue
+
+                    println("----------------------")
+                    println("검색타입 : $keywordType")
+                    println("검색어 : $keyword")
+                    println("----------------------")
                     println("번호 / 작가 / 명언")
                     println("----------------------")
 
-                    wiseSayingController.getWiseSayings().forEach {
+                    wiseSayingController.getWiseSayings(keywordType, keyword).forEach {
                         println("${it.id} / ${it.author} / ${it.content}")
                     }
                 }
 
                 "삭제" -> {
-                    val id = inputs[1].toLong()
+                    val id = parameters["id"]?.toLong() ?: continue
 
                     println(wiseSayingController.deleteWiseSaying(id))
                 }
 
                 "수정" -> {
-                    val id = inputs[1].toLong()
+                    val id = parameters["id"]?.toLong() ?: continue
 
                     lateinit var wiseSaying: WiseSaying
                     try {

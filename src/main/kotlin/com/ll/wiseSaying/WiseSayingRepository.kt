@@ -5,11 +5,28 @@ class WiseSayingRepository {
     private var counter = 1L
 
     fun findById(id: Long): WiseSaying? {
-        return wiseSayings.find { it.id == id }
+        return wiseSayings
+            .find { it.id == id }
+    }
+
+    fun findByContentContainsOrderByIdDesc(keyword: String): List<WiseSaying> {
+        return wiseSayings
+            .filter { it.content.contains(keyword) }
+            .asReversed()
+            .toList()
+    }
+
+    fun findByAuthorContainsOrderByIdDesc(keyword: String): List<WiseSaying> {
+        return wiseSayings
+            .filter { it.author.contains(keyword) }
+            .asReversed()
+            .toList()
     }
 
     fun findByOrderByIdDesc(): List<WiseSaying> {
-        return wiseSayings.asReversed().toList()
+        return wiseSayings
+            .asReversed()
+            .toList()
     }
 
     fun save(wiseSaying: WiseSaying): WiseSaying {

@@ -17,8 +17,8 @@ class WiseSayingController {
         }
     }
 
-    fun getWiseSayings(): List<WiseSaying> {
-        return wiseSayingService.getWiseSayings()
+    fun getWiseSayings(keywordType: String, keyword: String): List<WiseSaying> {
+        return wiseSayingService.getWiseSayings(keywordType, keyword)
     }
 
     fun deleteWiseSaying(id: Long): String {
