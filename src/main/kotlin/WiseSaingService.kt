@@ -10,8 +10,8 @@ class WiseSaingService(
         return createNum
     }
 
-    fun getAll(): List<WiseSaying> {
-        return wiseSayingRepository.getList()
+    fun getAll(keyWorkdType: String?, keyWorkd: String?): List<WiseSaying> {
+        return wiseSayingRepository.getList(keyWorkdType, keyWorkd)
     }
 
     fun findById(checkId: Int): WiseSaying? {

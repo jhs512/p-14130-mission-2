@@ -22,8 +22,8 @@ fun main() {
 
         if (cmd == "등록") {
             wiseSayingController.saveWiseSaying(scanner)
-        } else if (cmd == "목록") {
-            wiseSayingController.getAllWiseSayings()
+        } else if ("목록" in cmd) {
+            wiseSayingController.getAllWiseSayings(cmd)
         } else if ("삭제" in cmd) {
             wiseSayingController.deleteWiseSaying(cmd)
         } else if ("수정" in cmd) {

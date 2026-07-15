@@ -1,5 +1,4 @@
 import com.WiseSaying
-import kotlin.collections.remove
 
 class WiseSayingRepository {
 	private var createNumber = 0
@@ -11,8 +10,12 @@ class WiseSayingRepository {
 		return createNumber
 	}
 
-	fun getList(): List<WiseSaying> {
-		return wiseSayings.toList()
+	fun getList(keyWorkdType: String?, keyWorkd: String?): List<WiseSaying> {
+		if (keyWorkd == null) return wiseSayings
+
+		val filterWiseSayings = wiseSayings.filter { if (keyWorkdType == "content") keyWorkd in it.content else keyWorkd in it.writer }
+
+		return filterWiseSayings
 	}
 
 	fun findById(id: Int): WiseSaying? {

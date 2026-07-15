@@ -14,12 +14,29 @@ class WiseSayingController(
         println("${createNumber}번 명언이 등록되었습니다. ")
     }
 
-    fun getAllWiseSayings() {
+    fun getAllWiseSayings(cmd: String) {
+        var keyWordType: String? = null
+        var keyWord: String? = null
+
+        if ("keywordType" in cmd) {
+            val splitCmd = cmd.split("&")
+            keyWordType = splitCmd[0].split("=")[1]
+            keyWord = splitCmd[1].split("=")[1]
+            println("--------------------------")
+            println("검색타입 : ${keyWordType}")
+            println("검색어 : ${keyWord}")
+            println("--------------------------")
+        }
+
         println("번호 / 작가 / 명언")
         println("--------------------------")
-        val wiseSayings = wiseSaingService.getAll()
-        for (wiseSaying in wiseSayings) {
-            println("${wiseSaying.id} / ${wiseSaying.content} / ${wiseSaying.writer}")
+        val wiseSayings = wiseSaingService.getAll(keyWordType, keyWord)
+        if (wiseSayings.size > 0) {
+            for (wiseSaying in wiseSayings) {
+                println("${wiseSaying.id} / ${wiseSaying.content} / ${wiseSaying.writer}")
+            }
+        } else {
+            println("검색 결과가 없습니다.")
         }
     }
 
