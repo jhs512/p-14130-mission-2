@@ -57,6 +57,5 @@ fun main() {
         }
 
         if (cmd == "종료") break
-
     }
 }
